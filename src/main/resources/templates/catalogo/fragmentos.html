@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- fragmento 1: pestañas por categoría-->
+<section th:fragment="tabs" class="py-2 mb-3">
+    <div class="d-flex justify-content-center px-5">
+        <ul class="nav nav-underline">
+            <li class="nav-item">
+                <a th:href="@{/postres/catalogo}"
+                   th:classappend="${idCategoriaActual == null and precioMinimo == null} ? 'active'"
+                   class="nav-link"
+                   aria-current="page">
+                    [[#{consulta.todas}]]
+                </a>
+            </li>
+            <li th:each="c : ${categorias}" class="nav-item">
+                <a th:href="@{/postres/catalogo(idCategoria=${c.idCategoria})}"
+                   th:classappend="${idCategoriaActual != null and idCategoriaActual.equals(c.idCategoria)} ? 'active'"
+                   class="nav-link">
+                    [[${c.nombre}]]
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- fragmento 2: listado de postres en tarjetas -->
+<section th:fragment="tarjetas">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+        <div th:if="${errorConsulta == null and (postres == null or postres.empty)}"
+             class="text-center py-4 w-100">
+            <span>[[#{lista.vacia}]]</span>
+        </div>
+        <div th:each="p : ${postres}" class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="d-flex justify-content-center align-items-center bg-rosa p-3"
+                     style="height: 120px;">
+                    <i class="fas fa-cake-candles fa-3x"></i>
+                </div>
+                <div class="card-header bg-white">
+                    <h5 class="card-title text-center text-truncate mb-0">[[${p.nombre}]]</h5>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text text-muted mb-2">[[${p.descripcion}]]</p>
+                    <span class="badge bg-lila text-dark align-self-start mt-auto">[[${p.categoriaPostre.nombre}]]</span>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                    <div class="fw-bold">
+                        <span class="h5">[[${#numbers.formatCurrency(p.precio)}]]</span>
+                        <span th:if="${p.existencias > 0}" class="badge bg-menta text-dark ms-2">[[${p.existencias}]] [[#{catalogo.unidades}]]</span>
+                        <span th:unless="${p.existencias > 0}" class="badge bg-error text-dark ms-2">[[#{catalogo.agotado}]]</span>
+                    </div>
+                    <form th:action="@{/carrito/agregar}" method="post" class="d-inline"
+                          sec:authorize="hasRole('ROLE_CLIENTE')">
+                        <input type="hidden" th:value="${p.idPostre}" name="idPostre"/>
+                        <button type="submit"
+                                class="btn btn-sm btn-rosa"
+                                th:title="#{catalogo.agregar}"
+                                th:disabled="${p.existencias == 0}">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- fragmento 3: formulario de la consulta JPQL -->
+<section th:fragment="consultas">
+    <form method="get" th:action="@{/consultas/postres}" class="was-validated mb-3">
+        <div class="card p-2">
+            <div class="card-header bg-lila text-center">
+                <h5 class="mb-0">[[#{consulta.precio.titulo}]]</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="precioMinimo">[[#{consulta.precio.minimo}]]</label>
+                    <input type="number" id="precioMinimo" name="precioMinimo" th:value="${precioMinimo}"
+                           class="form-control" min="0" step="0.01" required/>
+                </div>
+                <div class="mb-3">
+                    <label for="precioMaximo">[[#{consulta.precio.maximo}]]</label>
+                    <input type="number" id="precioMaximo" name="precioMaximo" th:value="${precioMaximo}"
+                           class="form-control" min="0" step="0.01" required/>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <button type="submit" class="btn btn-lila">
+                    <i class="fa-solid fa-magnifying-glass"></i> [[#{consulta.buscar}]]
+                </button>
+            </div>
+        </div>
+    </form>
+    <div class="card text-center bg-menta mb-3" sec:authorize="hasRole('ROLE_ADMIN')">
+        <div class="card-body">
+            <h5>[[#{plantilla.reporte}]]</h5>
+            <a th:href="@{/consultas/reporte}" class="btn btn-light">
+                <i class="fa-solid fa-chart-column"></i> [[#{consulta.reporte.ver}]]
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- fragmento 4: formulario del reporte de venta-->
+<section th:fragment="formReporte">
+    <form method="get" th:action="@{/consultas/reporte}" class="was-validated">
+        <div class="card p-2">
+            <div class="card-header bg-rosa text-center">
+                <h5 class="mb-0">[[#{plantilla.reporte}]]</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="fechaInicio">[[#{consulta.fecha.inicio}]]</label>
+                    <input type="date" id="fechaInicio" name="fechaInicio" th:value="${fechaInicio}"
+                           class="form-control" required/>
+                </div>
+                <div class="mb-3">
+                    <label for="fechaFin">[[#{consulta.fecha.fin}]]</label>
+                    <input type="date" id="fechaFin" name="fechaFin" th:value="${fechaFin}"
+                           class="form-control" required/>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <button type="submit" class="btn btn-rosa">
+                    <i class="fa-solid fa-magnifying-glass"></i> [[#{consulta.buscar}]]
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
+
+<!-- fragmento 5: tabla con el resultado del reporte de ventas -->
+<section th:fragment="tablaReporte">
+    <div class="card p-2">
+        <div class="card-header bg-rosa"><h4>[[#{consulta.reporte.resultado}]]</h4></div>
+        <div class="card-body">
+            <div th:if="${reporte != null and !reporte.empty}">
+                <table class="table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th>[[#{postre.nombre}]]</th>
+                        <th class="text-center">[[#{consulta.reporte.unidades}]]</th>
+                        <th class="text-end">[[#{consulta.reporte.monto}]]</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${reporte}">
+                        <td>[[${r.nombre}]]</td>
+                        <td class="text-center">[[${r.unidadesVendidas}]]</td>
+                        <td class="text-end">[[${#numbers.formatCurrency(r.montoTotal)}]]</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center p-2" th:if="${reporte == null or reporte.empty}">
+                <span th:text="${fechaInicio == null} ? #{consulta.reporte.indicaciones} : #{lista.vacia}"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+</html>

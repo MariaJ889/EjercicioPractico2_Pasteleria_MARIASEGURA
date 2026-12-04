@@ -1,0 +1,82 @@
+<!-- Fragmentos para administrar usuarios -->
+<section th:fragment="formulario" xmlns:sec="http://www.w3.org/1999/xhtml">
+    <div class="row py-4 mb-2 bg-light">
+        <div class="col-md-1"></div>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-rosa" sec:authorize="hasRole('ROLE_ADMIN')"
+                    data-bs-toggle="modal" data-bs-target="#usuarioModal" data-modo="agregar" data-titulo="Agregar usuario">
+                <i class="fa-solid fa-plus"></i> Agregar usuario
+            </button>
+        </div>
+    </div>
+    <div class="modal fade" id="usuarioModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg"><div class="modal-content">
+            <form id="usuarioForm" method="post" th:action="@{/usuarios/guardar}" class="was-validated">
+                <div class="modal-header" id="usuarioModalHeader"><h5 class="modal-title" id="usuarioModalTitulo"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+                <div class="modal-body">
+                    <input type="hidden" id="usuarioId" name="idUsuario"/>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label for="usuarioUsername">Nombre de usuario</label><input type="text" id="usuarioUsername" name="username" maxlength="30" class="form-control" required/></div>
+                        <div class="col-md-6"><label for="usuarioCorreo">Correo electrónico</label><input type="email" id="usuarioCorreo" name="correo" maxlength="75" class="form-control" required/></div>
+                        <div class="col-md-6"><label for="usuarioNombre">Nombre</label><input type="text" id="usuarioNombre" name="nombre" maxlength="40" class="form-control" required/></div>
+                        <div class="col-md-6"><label for="usuarioApellidos">Apellidos</label><input type="text" id="usuarioApellidos" name="apellidos" maxlength="60" class="form-control" required/></div>
+                        <div class="col-md-6"><label for="usuarioPassword">Contraseña</label><input type="password" id="usuarioPassword" name="password" maxlength="100" class="form-control"/><small class="form-text">Al modificar, deje vacío para conservar la contraseña actual.</small></div>
+                        <div class="col-md-6 d-flex align-items-center"><div class="form-check mt-3"><input type="checkbox" id="usuarioActivo" name="activo" class="form-check-input"/><input type="hidden" name="_activo" value="on"/><label for="usuarioActivo" class="form-check-label">Usuario activo</label></div></div>
+                        <div class="col-12"><label class="form-label d-block">Roles</label>
+                            <div class="form-check form-check-inline" th:each="rol : ${roles}">
+                                <input class="form-check-input usuarioRolCheck" type="checkbox" name="idRoles" th:id="|usuarioRol-${rol.idRol}|" th:value="${rol.idRol}"/>
+                                <label class="form-check-label" th:for="|usuarioRol-${rol.idRol}|" th:text="${rol.rol}">Rol</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i> [[#{accion.cerrar}]]</button>
+                    <button type="submit" class="btn btn-menta"><i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]</button>
+                </div>
+            </form>
+        </div></div>
+    </div>
+    <script th:src="@{/js/modulos/usuarios.js}"></script>
+</section>
+
+
+<!-- Listado de usuarios -->
+
+<section th:fragment="listado" class="p-3">
+    <div class="row p-3">
+        <div class="col-md-9"><div class="card p-2">
+            <div class="card-header bg-rosa"><h4>Listado de usuarios</h4></div>
+            <div class="card-body">
+                <div th:if="${usuarios != null and !usuarios.empty}">
+                    <table class="table table-striped table-hover">
+                        <thead><tr><th>#</th><th>Usuario</th><th>Nombre</th><th>Apellidos</th><th>Correo</th><th>Roles</th><th>Estado</th><th></th></tr></thead>
+                        <tbody>
+                        <tr th:each="usuario : ${usuarios}">
+                            <td>[[${usuario.idUsuario}]]</td><td>[[${usuario.username}]]</td><td>[[${usuario.nombre}]]</td><td>[[${usuario.apellidos}]]</td><td>[[${usuario.correo}]]</td>
+                            <td><span class="badge bg-secondary me-1" th:each="rol : ${usuario.roles}" th:text="${rol.rol}">Rol</span><span class="d-none usuarioRolId" th:each="rol : ${usuario.roles}" th:text="${rol.idRol}"></span></td>
+                            <td th:text="${usuario.activo} ? 'Activo' : 'Inactivo'"></td>
+                            <td sec:authorize="hasRole('ROLE_ADMIN')" class="text-nowrap">
+                                <form method="post" th:action="@{/usuarios/eliminar}" class="d-inline"><input type="hidden" name="idUsuario" th:value="${usuario.idUsuario}"/>
+                                    <button type="submit" class="btn btn-error" th:attr="onclick=|return confirm('¿Eliminar al usuario ${usuario.username}?')|"><i class="fa-solid fa-trash"></i> [[#{accion.eliminar}]]</button>
+                                </form>
+                                <button type="button" class="btn btn-lila" data-bs-toggle="modal" data-bs-target="#usuarioModal" data-modo="editar" data-titulo="Actualizar usuario"
+                                        th:data-id="${usuario.idUsuario}" th:data-username="${usuario.username}" th:data-nombre="${usuario.nombre}"
+                                        th:data-apellidos="${usuario.apellidos}" th:data-correo="${usuario.correo}" th:data-activo="${usuario.activo}">
+                                    <i class="fas fa-pencil-alt"></i> [[#{accion.actualizar}]]
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-2" th:if="${usuarios == null or usuarios.empty}"><span>[[#{lista.vacia}]]</span></div>
+            </div>
+        </div></div>
+        <div class="col-md-3"><div class="card text-center bg-menta mb-3"><div class="card-body"><h3>Total de usuarios</h3>
+            <h4 class="fs-2"><i class="fas fa-users"></i> [[${totalUsuarios}]]</h4></div></div></div>
+    </div>
+</section>
+
+

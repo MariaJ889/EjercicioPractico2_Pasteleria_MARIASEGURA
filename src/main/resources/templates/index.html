@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{/general/fragmentos :: head}">
+    <title>Dulce Antojo</title>
+</head>
+<body>
+<header th:replace="~{/general/fragmentos :: header}"></header>
+
+<main>
+
+    <section th:replace="~{/visitante/fragmentos :: promocionMes}"></section>
+    <section th:replace="~{/visitante/fragmentos :: infoPasteleria}"></section>
+    <section th:replace="~{/visitante/fragmentos :: videoReposteria}"></section>
+</main>
+
+<section th:replace="~{/general/fragmentos :: mostrarToast}"></section>
+<footer th:replace="~{/general/fragmentos :: footer}"></footer>
+</body>
+</html>

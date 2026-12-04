@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{/general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{/general/fragmentos :: header}"></header>
+
+<section th:replace="~{/catalogo/fragmentos :: tabs}"></section>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-3">
+            <section th:replace="~{/catalogo/fragmentos :: consultas}"></section>
+        </div>
+        <div class="col-lg-9">
+            <section th:replace="~{/catalogo/fragmentos :: tarjetas}"></section>
+        </div>
+    </div>
+</div>
+
+<section th:replace="~{/general/fragmentos :: mostrarToast}"></section>
+<footer th:replace="~{/general/fragmentos :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* ===== Colores pastel de Dulce Antojo (rosa pastel como principal) ===== */
+:root {
+    --rosa: #f8c8dc;
+    --rosa-fuerte: #e895b5;
+    --lila: #e3d7f5;
+    --menta: #cdefe3;
+    --celeste: #d6ecfa;
+    --error: #f9c0c8;
+    --texto: #5a3d4a;
+}
+
+body {
+    background-color: #fff;
+    color: var(--texto);
+}
+
+/* ===== Fondos ===== */
+.bg-rosa        { background-color: var(--rosa); }
+.bg-rosa-fuerte { background-color: var(--rosa-fuerte); }
+.bg-lila        { background-color: var(--lila); }
+.bg-menta       { background-color: var(--menta); }
+.bg-celeste     { background-color: var(--celeste); }
+.bg-error       { background-color: var(--error); }
+
+/* ===== Navbar ===== */
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: var(--texto);
+}
+
+.navbar .nav-link:hover {
+    color: var(--rosa-fuerte);
+}
+
+/* ===== Inicio: promoción y video más pequeños ===== */
+.tarjeta-cute {
+    max-width: 420px;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 2px solid var(--rosa);
+}
+
+.video-cute {
+    max-width: 480px;
+}
+
+/* ===== Pestañas del catálogo ===== */
+.nav-underline .nav-link {
+    color: var(--texto);
+}
+
+.nav-underline .nav-link.active,
+.nav-underline .nav-link:hover {
+    color: var(--rosa-fuerte);
+}
+
+/* ===== Botones ===== */
+.btn-rosa, .btn-lila, .btn-menta, .btn-celeste, .btn-error {
+    color: var(--texto);
+}
+
+.btn-error { background-color: var(--error); }
+
+.btn-error:hover {
+    background-color: #e57c8c;
+    color: #fff;
+}
+
+.btn-rosa    { background-color: var(--rosa); }
+.btn-lila    { background-color: var(--lila); }
+.btn-menta   { background-color: var(--menta); }
+.btn-celeste { background-color: var(--celeste); }
+
+.btn-rosa:hover, .btn-lila:hover, .btn-menta:hover, .btn-celeste:hover {
+    background-color: var(--rosa-fuerte);
+    color: #fff;
+}

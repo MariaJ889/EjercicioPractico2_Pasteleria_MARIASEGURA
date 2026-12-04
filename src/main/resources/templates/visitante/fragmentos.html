@@ -1,0 +1,62 @@
+<!-- Fragmento 1: Promoción del mes -->
+<section th:fragment="promocionMes" class="container mb-4">
+  <div class="card tarjeta-cute mx-auto text-center shadow-sm">
+    <div class="card-header bg-rosa">
+      <h5 class="m-0"><i class="fas fa-gift"></i> [[#{inicio.promo.etiqueta}]]</h5>
+    </div>
+    <div class="card-body py-3">
+      <h6 class="fw-bold">[[#{inicio.promo.titulo}]]</h6>
+      <p class="small mb-3">[[#{inicio.promo.descripcion}]]</p>
+      <a th:href="@{/postres/catalogo}" class="btn btn-sm btn-rosa rounded-pill px-3">
+        <i class="fas fa-heart"></i> [[#{inicio.promo.boton}]]
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Fragmento 2: Información de la pastelería -->
+<section th:fragment="infoPasteleria" class="container mb-4">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header bg-lila"><i class="fas fa-clock"></i> [[#{inicio.horario.titulo}]]</div>
+        <div class="card-body">
+          <p class="mb-1">[[#{inicio.horario.semana}]]</p>
+          <p class="mb-1">[[#{inicio.horario.sabado}]]</p>
+          <p class="mb-0">[[#{inicio.horario.domingo}]]</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header bg-menta"><i class="fas fa-map-marker-alt"></i> [[#{inicio.ubicacion.titulo}]]</div>
+        <div class="card-body">
+          <p class="mb-1">[[#{inicio.ubicacion.direccion}]]</p>
+          <p class="mb-0">[[#{inicio.ubicacion.telefono}]]</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header bg-celeste"><i class="fas fa-star"></i> [[#{inicio.especialidades.titulo}]]</div>
+        <div class="card-body">
+          <ul class="mb-0">
+            <li>[[#{inicio.especialidades.uno}]]</li>
+            <li>[[#{inicio.especialidades.dos}]]</li>
+            <li>[[#{inicio.especialidades.tres}]]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fragmento 3: Video con iframe -->
+<section th:fragment="videoReposteria" class="container">
+  <div class="video-cute mx-auto text-center">
+    <h5><i class="fas fa-video"></i> [[#{inicio.video.titulo}]]</h5>
+    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+      <iframe th:src="#{inicio.video.url}" title="Video de repostería" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
